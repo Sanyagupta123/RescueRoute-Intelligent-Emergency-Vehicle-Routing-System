@@ -1,0 +1,26 @@
+{
+  "locations": {
+    "Central Hospital": {"lat": 40.7420, "lon": -73.9897},
+    "North Clinic": {"lat": 40.7540, "lon": -73.9840},
+    "City Fire Station": {"lat": 40.7350, "lon": -73.9770},
+    "Riverside Junction": {"lat": 40.7280, "lon": -73.9930},
+    "Market Square": {"lat": 40.7300, "lon": -73.9820},
+    "East Bridge": {"lat": 40.7380, "lon": -73.9670},
+    "West Park": {"lat": 40.7500, "lon": -74.0040},
+    "Accident Site": {"lat": 40.7600, "lon": -73.9970}
+  },
+  "edges": [
+    {"id":"road-1","from":"Central Hospital","to":"North Clinic","distance_km":1.8,"speed_kmh":32,"traffic":"Low"},
+    {"id":"road-2","from":"Central Hospital","to":"Market Square","distance_km":1.5,"speed_kmh":28,"traffic":"Medium"},
+    {"id":"road-3","from":"Central Hospital","to":"Riverside Junction","distance_km":2.4,"speed_kmh":38,"traffic":"Low"},
+    {"id":"road-4","from":"North Clinic","to":"West Park","distance_km":1.7,"speed_kmh":30,"traffic":"Low"},
+    {"id":"road-5","from":"West Park","to":"Accident Site","distance_km":1.6,"speed_kmh":35,"traffic":"Medium"},
+    {"id":"road-6","from":"North Clinic","to":"Accident Site","distance_km":2.2,"speed_kmh":40,"traffic":"Low"},
+    {"id":"road-7","from":"Market Square","to":"Riverside Junction","distance_km":1.2,"speed_kmh":25,"traffic":"High"},
+    {"id":"road-8","from":"Market Square","to":"East Bridge","distance_km":1.8,"speed_kmh":35,"traffic":"Low"},
+    {"id":"road-9","from":"East Bridge","to":"Accident Site","distance_km":3.0,"speed_kmh":42,"traffic":"Low"},
+    {"id":"road-10","from":"City Fire Station","to":"Market Square","distance_km":1.4,"speed_kmh":32,"traffic":"Low"},
+    {"id":"road-11","from":"City Fire Station","to":"East Bridge","distance_km":1.6,"speed_kmh":30,"traffic":"Medium"},
+    {"id":"road-12","from":"Riverside Junction","to":"West Park","distance_km":2.8,"speed_kmh":40,"traffic":"Low"}
+  ]
+}

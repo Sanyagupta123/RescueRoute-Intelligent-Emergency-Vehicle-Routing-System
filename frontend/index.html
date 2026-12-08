@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>RescueRoute | Emergency Routing</title>
+  <link rel="preconnect" href="https://unpkg.com"><link rel="preconnect" href="https://tile.openstreetmap.org">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="#"><span class="brand-icon">✚</span><span>Rescue<span class="accent">Route</span><small>EMERGENCY ROUTING SYSTEM</small></span></a><div class="live"><i></i> SIMULATION MODE</div><div class="clock" id="clock">--:--:--</div></header>
+  <main class="layout">
+    <aside class="sidebar">
+      <div class="eyebrow">DISPATCH CONSOLE</div><h1>Route planning</h1><p class="muted intro">Plan and compare the fastest response path.</p>
+      <label for="source">Starting location</label><select id="source"></select>
+      <label for="destination">Emergency destination</label><select id="destination"></select>
+      <label for="algorithm">Routing algorithm</label><select id="algorithm"><option value="astar">A* Search</option><option value="dijkstra">Dijkstra</option></select>
+      <button class="primary" id="calculate">⌁ &nbsp; Calculate best route</button>
+      <div class="divider"></div><div class="section-head"><span>QUICK SCENARIOS</span><span class="tag">3 PRESETS</span></div>
+      <button class="scenario" data-from="Central Hospital" data-to="Accident Site"><span class="scenario-icon red">✚</span><span><b>Hospital to accident</b><small>Central Hospital → Accident Site</small></span><span class="arrow">›</span></button>
+      <button class="scenario" data-from="City Fire Station" data-to="Accident Site"><span class="scenario-icon amber">♨</span><span><b>Fire response</b><small>Fire Station → Accident Site</small></span><span class="arrow">›</span></button>
+      <button class="scenario" data-from="North Clinic" data-to="Central Hospital"><span class="scenario-icon blue">✚</span><span><b>Inter-facility transfer</b><small>North Clinic → Central Hospital</small></span><span class="arrow">›</span></button>
+      <div class="divider"></div><div class="section-head"><span>TRAFFIC SIMULATION</span><span class="tag amber-tag">SIMULATED</span></div>
+      <p class="muted tiny">Change a road condition to see its impact on routing.</p>
+      <label for="road">Road segment</label><select id="road"></select>
+      <label for="traffic">Set traffic level</label><div class="traffic-row"><select id="traffic"><option>Low</option><option>Medium</option><option>High</option></select><button id="update-traffic" class="secondary">Update & reroute</button></div>
+      <div class="notice">ⓘ Traffic is simulated for demonstration. No live traffic feed is connected.</div>
+    </aside>
+    <section class="workspace"><div class="map-head"><div><strong>City road network</strong><span id="map-subtitle">Choose locations to plan a response</span></div><div class="map-legend"><span><i class="dot start"></i>Start</span><span><i class="dot end"></i>Destination</span><span><i class="line"></i>Selected route</span></div></div><div id="map"></div>
+      <div class="results"><div class="result-title"><div><span class="eyebrow">RESPONSE OVERVIEW</span><h2 id="route-title">Ready for dispatch</h2></div><span class="status"><i></i><span id="route-status">AWAITING ROUTE</span></span></div>
+        <div class="metrics"><div class="metric"><span>DISTANCE</span><strong id="distance">—<small> km</small></strong></div><div class="metric"><span>EST. TRAVEL TIME</span><strong id="time">—<small> min</small></strong></div><div class="metric"><span>NODES EXPLORED</span><strong id="explored">—</strong></div><div class="metric"><span>ROUTE ALGORITHM</span><strong class="algorithm-value" id="algorithm-result">—</strong></div></div>
+        <div class="bottom-row"><div class="traffic-summary"><span class="eyebrow">ROUTE TRAFFIC</span><div id="traffic-summary" class="traffic-pills"><span class="muted">Calculate a route to inspect road conditions.</span></div></div><div class="reason" id="reason">Select a scenario or choose locations above.</div></div>
+      </div>
+      <footer>RescueRoute <span>·</span> Academic routing simulation <span>·</span> OpenStreetMap contributors</footer>
+    </section>
+  </main>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="script.js"></script>
+</body></html>
